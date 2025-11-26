@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sputnik Researcher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar: Projects Panel -->
+        <div class="sidebar-left">
+            <div class="sidebar-header">
+                <img id="logo-img" src="assets/logo.png" alt="Sputnik Researcher" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';" />
+                <h2 id="logo-text" style="display:none; font-size: 14px; font-weight: 600; color: var(--accent-blue); letter-spacing: 1px; margin: 0;">SPUTNIK RESEARCHER</h2>
+                <button id="new-project-btn" class="icon-btn" title="New Project">+</button>
+            </div>
+            <div id="projects-list" class="projects-list"></div>
+            <div class="version-info">v1.0</div>
+        </div>
+
+        <!-- Main Browser Area -->
+        <div class="browser-area">
+            <!-- Top Toolbar -->
+            <div class="toolbar">
+                <div class="nav-buttons">
+                    <button id="back-btn" class="nav-btn" title="Back">←</button>
+                    <button id="forward-btn" class="nav-btn" title="Forward">→</button>
+                    <button id="reload-btn" class="nav-btn" title="Reload">⟳</button>
+                </div>
+                <div class="address-bar-container">
+                    <input type="text" id="address-bar" placeholder="Enter URL or search..." />
+                </div>
+            </div>
+
+            <!-- Tabs Bar -->
+            <div class="tabs-bar">
+                <div id="tabs-container" class="tabs-container">
+                    <!-- Tabs will be dynamically added here -->
+                </div>
+                <button id="new-tab-btn" class="new-tab-btn" title="New Tab">+</button>
+            </div>
+
+            <!-- Webview Container -->
+            <div id="webview-container" class="webview-container">
+                <!-- Webviews will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Notes Panel -->
+        <div class="sidebar-right">
+            <div class="sidebar-header">
+                <h3>NOTES</h3>
+            </div>
+            <textarea id="notes-editor" class="notes-editor" placeholder="Write your research notes here... (Markdown supported)"></textarea>
+            <div class="notes-status" id="notes-status">Saved</div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">New Project</h3>
+            <input type="text" id="project-name-input" placeholder="Project name..." />
+            <div class="modal-buttons">
+                <button id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
